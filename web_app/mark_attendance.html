@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+  </head>
+  <body>
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div class="spinner"></div>
+    </div>
+  </body>
+</html>
+
+<style>
+  .spinner {
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    border: 9px solid;
+    border-color: #dbdcef;
+    border-right-color: #474bff;
+    margin-top: 20vh;
+    animation: spinner-d3wgkg 1s infinite linear;
+  }
+
+  @keyframes spinner-d3wgkg {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+</style>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      tg.sendData(
+        JSON.stringify({
+          action: "mark_attendance",
+          is_successful: true,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        })
+      );
+      tg.close();
+    },
+    (error) => {
+      tg.sendData(
+        JSON.stringify({
+          action: "mark_attendance",
+          is_successful: false,
+        })
+      );
+      tg.close();
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0,
+    }
+  );
+</script>
