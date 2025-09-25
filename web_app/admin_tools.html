@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+  </head>
+  <body style="background-color: white">
+    <div
+      style="
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        id="content"
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <h1>Admin Tools</h1>
+        <button onclick="button_on_click()">Test</button>
+      </div>
+      <div id="spinner" class="spinner"></div>
+    </div>
+  </body>
+</html>
+
+<style>
+  .spinner {
+    display: none;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    border: 9px solid;
+    border-color: #dbdcef;
+    border-right-color: #474bff;
+    margin-top: 20vh;
+    animation: spinner-d3wgkg 1s infinite linear;
+  }
+
+  @keyframes spinner-d3wgkg {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+</style>
+
+<script>
+  const show_loading_screen = () => {
+    document.getElementById("content").style.display = "none";
+    document.getElementById("spinner").style.display = "initial";
+  };
+  const hide_loading_screen = () => {
+    document.getElementById("spinner").style.display = "none";
+    document.getElementById("content").style.display = "flex";
+  };
+
+  async function button_on_click() {
+    show_loading_screen();
+    await new Promise((r) => setTimeout(r, 2000));
+    hide_loading_screen();
+  }
+</script>
