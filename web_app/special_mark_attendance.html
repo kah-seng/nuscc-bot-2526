@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <title></title>
+  </head>
+  <body>
+    <div style="background-color: #ffffff; height: 80vh; padding-top: 20vh">
+      <p
+        id="success_p"
+        style="color: green; font-size: 20px; width: 100%; text-align: center"
+      ></p>
+      <p
+        id="error_p"
+        style="color: red; font-size: 20px; width: 100%; text-align: center"
+      ></p>
+      <div id="spinner" class="spinner"></div>
+    </div>
+  </body>
+</html>
+
+<style>
+  .spinner {
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    border: 9px solid;
+    border-color: #dbdcef;
+    border-right-color: #474bff;
+    margin: auto;
+    animation: spinner-d3wgkg 1s infinite linear;
+  }
+
+  @keyframes spinner-d3wgkg {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+</style>
+
+<script>
+  const url_params = new URLSearchParams(window.location.search);
+  const nusnet_id = url_params.get("nusnet_id");
+  if (nusnet_id) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        fetch(
+          "https://m6kek5wrp5wwnztvujury4dzvq0nqmrx.lambda-url.ap-southeast-1.on.aws/",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              special_mark_attendance_data: {
+                nusnet_id: nusnet_id,
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude,
+              },
+            }),
+          }
+        );
+        document.getElementById("spinner").style.display = "none";
+        document.getElementById("success_p").innerText =
+          "Location successfully sent, please wait for a message from the Telegram bot.\n\nYou can now exit this page.";
+      },
+      (error) => {
+        document.getElementById("spinner").style.display = "none";
+        document.getElementById("error_p").innerText =
+          "There was an error retrieving your location, please ensure location permission is enabled.";
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0,
+      }
+    );
+  }
+</script>
