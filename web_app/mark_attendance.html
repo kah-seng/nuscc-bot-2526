@@ -17,6 +17,7 @@
         height: 100vh;
       "
     >
+      <p id="error_p" style="color: red; font-size: 15px"></p>
       <div class="spinner"></div>
     </div>
   </body>
@@ -42,32 +43,41 @@
 </style>
 
 <script>
-  const tg = window.Telegram.WebApp;
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      tg.sendData(
-        JSON.stringify({
-          action: "mark_attendance",
-          is_successful: true,
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        })
-      );
-      tg.close();
-    },
-    (error) => {
-      tg.sendData(
-        JSON.stringify({
-          action: "mark_attendance",
-          is_successful: false,
-        })
-      );
-      tg.close();
-    },
-    {
-      enableHighAccuracy: true,
-      timeout: 10000,
-      maximumAge: 0,
-    }
-  );
+  try {
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    sleep(1000);
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        tg.sendData(
+          JSON.stringify({
+            action: "mark_attendance",
+            is_successful: true,
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+          })
+        );
+        tg.close();
+      },
+      (error) => {
+        tg.sendData(
+          JSON.stringify({
+            action: "mark_attendance",
+            is_successful: false,
+          })
+        );
+        tg.close();
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0,
+      }
+    );
+  } catch (error) {
+    document.getElementById("error_p").innerText = error;
+  }
 </script>
